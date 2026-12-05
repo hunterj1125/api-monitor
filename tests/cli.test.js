@@ -108,3 +108,22 @@ test('CLI report mode prints history metrics without checking endpoints', async 
   assert.match(result.stdout, /50/);
   assert.match(result.stdout, /30/);
 });
+
+test('CLI report mode rounds a non-integer average response time to one decimal place', async t => {
+  const dir = await tempDir(t);
+  const historyPath = path.join(dir, 'history.jsonl');
+  const runs = [10, 11, 11].map(responseTimeMs => JSON.stringify({
+    timestamp: new Date().toISOString(),
+    results: [{ name: 'local-api', ok: true, responseTimeMs }],
+  }));
+  await fs.writeFile(historyPath, `${runs.join('\n')}\n`);
+
+  const result = await runCli(['--report'], {
+    CONFIG_PATH: path.join(dir, 'config-does-not-exist.json'),
+    HISTORY_PATH: historyPath,
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const reportLine = result.stdout.split('\n').find(line => line.startsWith('local-api'));
+  assert.ok(reportLine, result.stdout);
+  assert.equal(reportLine.trim().split(/\s+/).at(-1), '10.7');
+});

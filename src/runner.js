@@ -40,7 +40,7 @@ async function run(options = {}) {
     try {
       const report = await history.buildReport(historyPath);
       printTable(['Name', 'Runs', 'Uptime %', 'Average response time (ms)'],
-        report.map(entry => [entry.name, entry.runs, entry.uptimePct, entry.avgResponseTimeMs]));
+        report.map(entry => [entry.name, entry.runs, entry.uptimePct, entry.avgResponseTimeMs.toFixed(1)]));
       return 0;
     } catch {
       console.error(`Unable to read history: ${historyPath}`);
