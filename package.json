@@ -1,0 +1,14 @@
+{
+  "name": "api-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A CLI tool for monitoring API endpoints",
+  "main": "bin/api-monitor.js",
+  "scripts": {
+    "start": "node bin/api-monitor.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

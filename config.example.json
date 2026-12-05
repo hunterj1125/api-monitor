@@ -1,0 +1,20 @@
+[
+  {
+    "name": "healthy",
+    "url": "http://127.0.0.1:4318/healthy",
+    "expectedStatus": 200,
+    "timeoutMs": 1000
+  },
+  {
+    "name": "server-error",
+    "url": "http://127.0.0.1:4318/server-error",
+    "expectedStatus": 200,
+    "timeoutMs": 1000
+  },
+  {
+    "name": "slow",
+    "url": "http://127.0.0.1:4318/slow",
+    "expectedStatus": 200,
+    "timeoutMs": 100
+  }
+]
